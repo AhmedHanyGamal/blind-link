@@ -19,7 +19,7 @@ if (port_index >= 0) {
   PORT = process.argv[port_index + 1];
 
   if (!PORT) {
-    console.error("WTF are you doing, either give me an actual port number, or just let me use the default values");
+    console.error("Invalid --port value: pass a port number after --port, or omit it to use the default.");
     process.exit(1);
   }
 }

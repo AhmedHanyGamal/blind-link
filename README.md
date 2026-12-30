@@ -16,9 +16,8 @@
 4. [Is it worth it?](#is-it-worth-it)
 5. [Why I did this project](#why-i-did-this-project)
 6. [How to run it](#how-to-run-it)
-7. [How to deploy it](#how-to-deploy-it)
-8. [Special thanks](#special-thanks)
-9. [Contributions](#contributions)
+7. [Special thanks](#special-thanks)
+8. [Contributions](#contributions)
 
 
 ## What is Blind Link?
@@ -82,10 +81,31 @@ It also sounded like a really fun project to implement :^)
 
 
 ## How to run it
+You need [Node.js](https://nodejs.org/) 18 or newer, which includes npm.
 
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/AhmedHanyGamal/blind-link.git
+   cd blind-link
+   ```
+2. Start the server. It listens on port 3000 and creates `server-database.db` on first run:
+   ```bash
+   cd back-end
+   npm install
+   node server.js --cors
+   ```
+   `--cors` lets the web client, which runs on a different port, reach the server. Add `--port <number>` to use another port.
+3. In a second terminal, start the web client:
+   ```bash
+   cd front-end
+   npm install
+   npm run dev
+   ```
+4. Open the address Vite prints, usually `http://localhost:5173`.
 
-## How to deploy it
+If you changed the server's port, set the same address in `front-end/.env.development` (`VITE_BACKEND_DOMAIN`).
 
+To try it with two users, open the app in two different browsers or browser profiles, since each one holds its own keys. Copy each user's two public keys from "Your Public Keys" and add the other user with "Add a Friend". Nothing arrives on its own: press "Check Mail" to fetch friend requests and new messages.
 
 ## Special thanks
 A huge thanks to my dear friend [Michael Youssry](https://github.com/Black-Hack) for telling me about his original idea and giving me permission to implement it. The core concept behind the secure messaging algorithm was entirely his, providing the first step for the project.
