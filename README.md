@@ -4,6 +4,8 @@
   #### Linking people together while being completely blind
 
   [live deployment](https://13.235.73.231:10044/)
+  
+  *The demo uses a self-signed certificate, so your browser will show a security warning before opening it. That is expected: choose "Advanced", then continue to the site.*
 </div>
 
 
